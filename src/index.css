@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-cyan: #00f2fe;
+  --color-brand-cyan-hover: #4facfe;
+  --color-brand-purple: #b927fc;
+  --color-brand-pink: #e60067;
+  --color-dark-bg: #030307;
+  --color-dark-surface: #0a0a14;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-gray-200 font-inter antialiased min-h-screen overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(185, 39, 252, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.05) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-orbitron tracking-wide text-white;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b927fc, #00f2fe);
+  @apply rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e60067, #4facfe);
+}
+
+/* Utilities */
+.glassmorphism {
+  @apply bg-white/[0.02] border border-white/[0.06] backdrop-blur-xl shadow-2xl;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glassmorphism-hover {
+  @apply transition-all duration-300 hover:bg-white/[0.04] hover:border-brand-cyan/20;
+}
+
+.neon-border-cyan {
+  @apply border border-brand-cyan/30 shadow-[0_0_15px_rgba(0,242,254,0.1)];
+}
+
+.neon-border-purple {
+  @apply border border-brand-purple/30 shadow-[0_0_15px_rgba(185,39,252,0.1)];
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 10px rgba(185, 39, 252, 0.6);
+}
+
+.glow-btn-cyan {
+  @apply relative overflow-hidden transition-all duration-300 active:scale-95;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+.glow-btn-cyan:hover {
+  box-shadow: 0 0 25px rgba(0, 242, 254, 0.7);
+  @apply scale-[1.02];
+}
+
+.glow-btn-purple {
+  @apply relative overflow-hidden transition-all duration-300 active:scale-95;
+  background: linear-gradient(135deg, #b927fc 0%, #e60067 100%);
+  box-shadow: 0 0 15px rgba(185, 39, 252, 0.4);
+}
+.glow-btn-purple:hover {
+  box-shadow: 0 0 25px rgba(185, 39, 252, 0.7);
+  @apply scale-[1.02];
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.pulse-glow-cyan {
+  box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.pulse-glow-purple {
+  box-shadow: 0 0 30px rgba(185, 39, 252, 0.2);
+  animation: pulseGlow 3s infinite ease-in-out;
+}
